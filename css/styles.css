@@ -1,0 +1,165 @@
+:root {
+  --bg-dark: #09111f;
+  --panel-bg: rgba(12, 22, 40, 0.84);
+  --panel-border: rgba(148, 163, 184, 0.24);
+  --accent: #38bdf8;
+  --accent-strong: #2563eb;
+  --boost: #f97316;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg-dark); color: var(--text);
+  font-family: var(--font-sans); user-select: none;
+}
+
+#viewport-wrap {
+  position: relative; width: 100vw; height: 100vh;
+}
+#viewport-canvas {
+  display: block; width: 100%; height: 100%;
+}
+
+/* Top HUD Bar */
+.hud-topbar {
+  position: fixed; top: 12px; left: 14px; right: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  pointer-events: none; z-index: 20;
+}
+.hud-brand, .hud-perf {
+  pointer-events: auto;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.brand-title { font-weight: 800; font-size: 14.5px; letter-spacing: -0.01em; }
+.stage-chip {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #fff; font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 99px; font-family: var(--font-mono);
+}
+.hud-perf {
+  font-family: var(--font-mono); font-size: 12px; color: #cbd5e1;
+}
+.perf-pill {
+  padding: 2px 7px; border-radius: 6px;
+  background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.2);
+}
+#stat-fps { color: #4ade80; font-weight: 700; }
+
+/* Control Side Panel */
+.control-panel {
+  position: fixed; top: 64px; left: 14px; width: 312px;
+  max-height: calc(100vh - 130px); overflow-y: auto;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  border-radius: 12px; padding: 14px;
+  z-index: 20; transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.control-panel.collapsed {
+  transform: translateX(-330px); opacity: 0; pointer-events: none;
+}
+.panel-section { margin-bottom: 13px; padding-bottom: 12px; border-bottom: 1px solid rgba(148,163,184,0.14); }
+.panel-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.panel-label {
+  display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px;
+}
+.select-input {
+  width: 100%; padding: 7px 9px; border-radius: 7px;
+  background: rgba(15, 23, 42, 0.9); color: var(--text);
+  border: 1px solid rgba(148, 163, 184, 0.3); font-size: 12.5px; margin-bottom: 5px;
+}
+.meta-caption { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+.btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.btn-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.btn-grid-5 { grid-template-columns: repeat(5, 1fr); }
+.btn {
+  padding: 7px 8px; border-radius: 7px; font-size: 12px; font-weight: 600;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72); color: #e2e8f0; cursor: pointer;
+}
+.btn:hover { background: rgba(30, 41, 59, 0.95); border-color: var(--accent); }
+.btn.active {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  border-color: #60a5fa; color: #fff;
+}
+.btn-boost.active {
+  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  border-color: #fdba74; color: #fff;
+}
+
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; padding: 4px 0; color: #cbd5e1;
+}
+.toggle-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
+/* Bottom HUD (Speedometer + Key Hints) */
+.hud-bottom {
+  position: fixed; bottom: 14px; left: 14px; right: 14px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  pointer-events: none; z-index: 20;
+}
+.key-hints {
+  pointer-events: auto;
+  background: var(--panel-bg); border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px); border-radius: 10px;
+  padding: 8px 12px; font-size: 11.5px; color: var(--text-muted);
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.key-hints kbd {
+  background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 4px; padding: 1px 5px; font-family: var(--font-mono); color: #f8fafc; font-size: 11px;
+}
+
+.speed-cluster {
+  background: var(--panel-bg); border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px); border-radius: 14px;
+  padding: 10px 18px; text-align: right; min-width: 148px;
+}
+.speed-value {
+  font-family: var(--font-mono); font-size: 38px; font-weight: 800;
+  line-height: 1; color: #fff; letter-spacing: -0.03em;
+}
+.speed-unit { font-size: 11px; color: var(--accent); font-weight: 700; letter-spacing: 0.1em; }
+.boost-pill {
+  display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 99px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+  background: rgba(148, 163, 184, 0.18); color: var(--text-muted);
+}
+.boost-pill.active {
+  background: linear-gradient(90deg, #f97316, #facc15); color: #0f172a;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed; inset: 0; background: rgba(9, 17, 31, 0.88);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; backdrop-filter: blur(6px);
+}
+.loading-overlay.hidden { display: none; }
+.loading-card {
+  width: 340px; padding: 24px; border-radius: 14px;
+  background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.35); text-align: center;
+}
+.loading-card h3 { font-size: 16px; margin-bottom: 10px; color: #fff; }
+.loading-card p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; }
+.loading-bar { height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+.loading-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #38bdf8); transition: width 0.12s; }
+
+@media (max-width: 760px) {
+  .control-panel { width: 268px; }
+  .hud-perf { display: none; }
+  .key-hints { display: none; }
+}

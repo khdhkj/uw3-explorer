@@ -1,0 +1,4 @@
+# Cloudflare Pages / Workers Static Assets configuration (Stage 2)
+name = "kartrider-web-3d"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."

@@ -1,0 +1,18 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
+/assets-web/*.glb
+  Cache-Control: public, max-age=604800
+
+/assets-web/tracks/*.glb
+  Cache-Control: public, max-age=604800
+  Content-Type: model/gltf-binary
+
+/assets-web/karts/*.glb
+  Cache-Control: public, max-age=604800
+  Content-Type: model/gltf-binary
+
+/assets-web/characters/*.glb
+  Cache-Control: public, max-age=604800
+  Content-Type: model/gltf-binary

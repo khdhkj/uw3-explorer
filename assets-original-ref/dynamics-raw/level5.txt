@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-16'?>
+<Dynamics
+	Mass='100.0'
+	AirFriction='3.0'
+	DragFactor='0.810'
+	ForwardAccelForce='3800.0'
+	BackwardAccelForce='2850.0'
+	GripBrakeForce='3420.0'
+	SlipBrakeForce='2280.0'
+	MaxSteerAngle='10.0'
+	SteerConstraint='23.4'
+	FrontGripFactor='5.0'
+	RearGripFactor='5.0'
+	DriftTriggerFactor='0.2'
+	DriftTriggerTime='0.2'
+	DriftSlipFactor='0.2'
+	DriftEscapeForce='4700.0'
+	CornerDrawFactor='0.2'
+	DriftMaxGauge='8000.0'
+/>

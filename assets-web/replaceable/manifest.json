@@ -1,0 +1,66 @@
+{
+  "policy": "Original extracted KartRider assets live under assets-web/ and assets-original-ref/ for private prototyping. For public redistribution, replace paths below with original/CC0 assets without changing game code.",
+  "mode": "original",
+  "slots": {
+    "karts": {
+      "cotton_sr": {
+        "original": "./assets-web/karts/cotton_sr.glb",
+        "replacement": "./assets-web/replaceable/kart_placeholder.glb"
+      },
+      "burst_sr": {
+        "original": "./assets-web/karts/burst_sr.glb",
+        "replacement": "./assets-web/replaceable/kart_placeholder.glb"
+      },
+      "marathon_sr": {
+        "original": "./assets-web/karts/marathon_sr.glb",
+        "replacement": "./assets-web/replaceable/kart_placeholder.glb"
+      },
+      "golden_saber_sr": {
+        "original": "./assets-web/karts/golden_saber_sr.glb",
+        "replacement": "./assets-web/replaceable/kart_placeholder.glb"
+      },
+      "solid_sr": {
+        "original": "./assets-web/karts/solid_sr.glb",
+        "replacement": "./assets-web/replaceable/kart_placeholder.glb"
+      }
+    },
+    "characters": {
+      "dao_00": {
+        "original": "./assets-web/characters/dao_00.glb",
+        "replacement": "./assets-web/replaceable/char_placeholder.glb"
+      },
+      "bazzi_00": {
+        "original": "./assets-web/characters/bazzi_00.glb",
+        "replacement": "./assets-web/replaceable/char_placeholder.glb"
+      },
+      "dizni_00": {
+        "original": "./assets-web/characters/dizni_00.glb",
+        "replacement": "./assets-web/replaceable/char_placeholder.glb"
+      }
+    },
+    "tracks": {
+      "track_canel": {
+        "original": "./assets-web/tracks/track_canel.glb",
+        "replacement": "./assets-web/replaceable/track_placeholder.glb"
+      },
+      "track_frozencave": {
+        "original": "./assets-web/tracks/track_frozencave.glb",
+        "replacement": "./assets-web/replaceable/track_placeholder.glb"
+      },
+      "track_pyramid": {
+        "original": "./assets-web/tracks/track_pyramid.glb",
+        "replacement": "./assets-web/replaceable/track_placeholder.glb"
+      }
+    },
+    "ui": {
+      "logo": {
+        "original": "./assets-web/ui/logo_android.png",
+        "replacement": "./icons/icon-512.svg"
+      },
+      "kartShadow": {
+        "original": "./assets-web/ui/kart_shadow.png",
+        "replacement": "./assets-web/ui/kart_shadow.png"
+      }
+    }
+  }
+}

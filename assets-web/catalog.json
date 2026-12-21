@@ -1,0 +1,355 @@
+{
+  "version": "stage2-v1",
+  "karts": [
+    {
+      "id": "cotton_sr",
+      "name": "코튼 SR",
+      "level": "level2",
+      "accent": "#38bdf8",
+      "glb": "./assets-web/karts/cotton_sr.glb",
+      "sizeBytes": 231988,
+      "parts": 24,
+      "seat": [
+        -0.0,
+        0.4111,
+        0.1568
+      ],
+      "tires": {
+        "tire3": [
+          -0.7181,
+          0.2343,
+          -0.7509
+        ],
+        "tire2": [
+          0.718,
+          0.2343,
+          -0.7509
+        ],
+        "tire1": [
+          -0.6968,
+          0.198,
+          0.6377
+        ],
+        "tire0": [
+          0.6967,
+          0.198,
+          0.6377
+        ]
+      },
+      "bounds": {
+        "min": [
+          -0.998,
+          -0.008,
+          -1.316
+        ],
+        "max": [
+          0.998,
+          1.196,
+          1.43
+        ]
+      }
+    },
+    {
+      "id": "burst_sr",
+      "name": "버스트 SR",
+      "level": "level1",
+      "accent": "#ef4444",
+      "glb": "./assets-web/karts/burst_sr.glb",
+      "sizeBytes": 238532,
+      "parts": 32,
+      "seat": [
+        -0.0,
+        0.415,
+        0.2545
+      ],
+      "tires": {
+        "tire3": [
+          -0.828,
+          0.2343,
+          -0.7509
+        ],
+        "tire2": [
+          0.828,
+          0.2343,
+          -0.7509
+        ],
+        "tire1": [
+          -0.781,
+          0.1897,
+          0.799
+        ],
+        "tire0": [
+          0.781,
+          0.1897,
+          0.7995
+        ]
+      },
+      "bounds": {
+        "min": [
+          -1.131,
+          -0.012,
+          -1.268
+        ],
+        "max": [
+          1.131,
+          1.219,
+          1.623
+        ]
+      }
+    },
+    {
+      "id": "marathon_sr",
+      "name": "마라톤 SR",
+      "level": "level2",
+      "accent": "#22c55e",
+      "glb": "./assets-web/karts/marathon_sr.glb",
+      "sizeBytes": 218992,
+      "parts": 34,
+      "seat": [
+        -0.0,
+        0.4283,
+        0.1568
+      ],
+      "tires": {
+        "tire3": [
+          -0.7667,
+          0.2441,
+          -0.7508
+        ],
+        "tire2": [
+          0.7667,
+          0.2441,
+          -0.7509
+        ],
+        "tire1": [
+          -0.8237,
+          0.2002,
+          0.5972
+        ],
+        "tire0": [
+          0.8237,
+          0.2002,
+          0.5972
+        ]
+      },
+      "bounds": {
+        "min": [
+          -1.198,
+          -0.026,
+          -1.324
+        ],
+        "max": [
+          1.198,
+          1.347,
+          1.568
+        ]
+      }
+    },
+    {
+      "id": "golden_saber_sr",
+      "name": "골든 세이버 SR",
+      "level": "level4",
+      "accent": "#f59e0b",
+      "glb": "./assets-web/karts/golden_saber_sr.glb",
+      "sizeBytes": 253424,
+      "parts": 28,
+      "seat": [
+        -0.0,
+        0.4385,
+        0.0623
+      ],
+      "tires": {
+        "tire3": [
+          -0.7345,
+          0.2353,
+          -0.7381
+        ],
+        "tire2": [
+          0.7327,
+          0.2357,
+          -0.7382
+        ],
+        "tire1": [
+          -0.6635,
+          0.1978,
+          0.5934
+        ],
+        "tire0": [
+          0.6619,
+          0.1978,
+          0.5934
+        ]
+      },
+      "bounds": {
+        "min": [
+          -0.975,
+          -0.018,
+          -1.407
+        ],
+        "max": [
+          0.975,
+          1.099,
+          1.561
+        ]
+      }
+    },
+    {
+      "id": "solid_sr",
+      "name": "솔리드 SR",
+      "level": "level3",
+      "accent": "#8b5cf6",
+      "glb": "./assets-web/karts/solid_sr.glb",
+      "sizeBytes": 225564,
+      "parts": 33,
+      "seat": [
+        0.0,
+        0.4057,
+        0.1568
+      ],
+      "tires": {
+        "tire3": [
+          -0.7622,
+          0.2343,
+          -0.7573
+        ],
+        "tire2": [
+          0.7621,
+          0.2343,
+          -0.7032
+        ],
+        "tire1": [
+          -0.786,
+          0.2073,
+          0.7318
+        ],
+        "tire0": [
+          0.786,
+          0.2073,
+          0.7318
+        ]
+      },
+      "bounds": {
+        "min": [
+          -1.053,
+          -0.003,
+          -1.278
+        ],
+        "max": [
+          1.053,
+          1.419,
+          1.479
+        ]
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "dao_00",
+      "name": "다오 (Dao)",
+      "glb": "./assets-web/characters/dao_00.glb",
+      "sizeBytes": 42956,
+      "faces": {
+        "f00": "./assets-web/characters/faces/dao_00_f00.png",
+        "f01": "./assets-web/characters/faces/dao_00_f01.png",
+        "f02": "./assets-web/characters/faces/dao_00_f02.png",
+        "f03": "./assets-web/characters/faces/dao_00_f03.png"
+      },
+      "seatOffset": [
+        0.0,
+        -0.06,
+        -0.05
+      ]
+    },
+    {
+      "id": "bazzi_00",
+      "name": "배찌 (Bazzi)",
+      "glb": "./assets-web/characters/bazzi_00.glb",
+      "sizeBytes": 47392,
+      "faces": {
+        "f00": "./assets-web/characters/faces/bazzi_00_f00.png",
+        "f01": "./assets-web/characters/faces/bazzi_00_f01.png",
+        "f02": "./assets-web/characters/faces/bazzi_00_f02.png",
+        "f03": "./assets-web/characters/faces/bazzi_00_f03.png"
+      },
+      "seatOffset": [
+        0.0,
+        -0.06,
+        -0.05
+      ]
+    },
+    {
+      "id": "dizni_00",
+      "name": "디지니 (Dizni)",
+      "glb": "./assets-web/characters/dizni_00.glb",
+      "sizeBytes": 44096,
+      "faces": {
+        "f00": "./assets-web/characters/faces/dizni_00_f00.png",
+        "f01": "./assets-web/characters/faces/dizni_00_f01.png",
+        "f02": "./assets-web/characters/faces/dizni_00_f02.png",
+        "f03": "./assets-web/characters/faces/dizni_00_f03.png"
+      },
+      "seatOffset": [
+        0.0,
+        -0.06,
+        -0.05
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track_canel",
+      "name": "빌리지 운하",
+      "theme": "Village",
+      "glb": "./assets-web/tracks/track_canel.glb",
+      "meta": "./assets-web/tracks/track_canel_meta.json",
+      "sizeBytes": 1903904,
+      "metaBytes": 11165,
+      "collisionBytes": 75772,
+      "materials": 51,
+      "textures": 51,
+      "itemcubes": 45,
+      "checkpoints": 98,
+      "roadTriangles": 53,
+      "fenceTriangles": 401
+    },
+    {
+      "id": "track_frozencave",
+      "name": "아이스 얼음 동굴",
+      "theme": "Ice",
+      "glb": "./assets-web/tracks/track_frozencave.glb",
+      "meta": "./assets-web/tracks/track_frozencave_meta.json",
+      "sizeBytes": 1218304,
+      "metaBytes": 7500,
+      "collisionBytes": 313348,
+      "materials": 43,
+      "textures": 43,
+      "itemcubes": 39,
+      "checkpoints": 37,
+      "roadTriangles": 436,
+      "fenceTriangles": 1501
+    },
+    {
+      "id": "track_pyramid",
+      "name": "사막 피라미드 탐험",
+      "theme": "Desert",
+      "glb": "./assets-web/tracks/track_pyramid.glb",
+      "meta": "./assets-web/tracks/track_pyramid_meta.json",
+      "sizeBytes": 1262560,
+      "metaBytes": 11559,
+      "collisionBytes": 562648,
+      "materials": 28,
+      "textures": 28,
+      "itemcubes": 34,
+      "checkpoints": 91,
+      "roadTriangles": 2739,
+      "fenceTriangles": 835
+    }
+  ],
+  "ui": {
+    "kartShadow": "./assets-web/ui/kart_shadow.png",
+    "logo": "./assets-web/ui/logo_android.png",
+    "kartShadowSingle": "./assets-web/ui/kart_shadow_single.png"
+  },
+  "dynamics": "./assets-web/dynamics/dynamics.json",
+  "replaceable": "./assets-web/replaceable/manifest.json"
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>KartRider Web 3D — 2단계: 3D 그래픽 및 트랙 구현</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="viewport-wrap">
+    <canvas id="viewport-canvas"></canvas>
+
+    <!-- Top Bar -->
+    <header class="hud-topbar">
+      <div class="hud-brand">
+        <button type="button" id="btn-toggle-panel" class="btn" title="패널 열기/닫기">☰</button>
+        <span class="brand-title">KartRider 3D Web</span>
+        <span class="stage-chip">STAGE 2 / 7</span>
+      </div>
+      <div class="hud-perf">
+        <span class="perf-pill" id="stat-fps">-- FPS</span>
+        <span class="perf-pill" id="stat-calls">- calls</span>
+        <span class="perf-pill" id="stat-tris">- tris</span>
+        <span class="perf-pill" id="stat-mem">Geo - / Tex -</span>
+      </div>
+    </header>
+
+    <!-- Left 3D Scene & Asset Control Panel -->
+    <aside id="control-panel" class="control-panel">
+      <div class="panel-section">
+        <label class="panel-label" for="sel-track">트랙 (Track · 온디맨드 로드)</label>
+        <select id="sel-track" class="select-input"></select>
+        <div id="info-track" class="meta-caption">-</div>
+      </div>
+
+      <div class="panel-section">
+        <label class="panel-label" for="sel-kart">카트 (Kart · 원본 파츠 조립)</label>
+        <select id="sel-kart" class="select-input"></select>
+        <div id="info-kart" class="meta-caption">-</div>
+      </div>
+
+      <div class="panel-section">
+        <label class="panel-label" for="sel-char">캐릭터 (Character · 시트 탑승)</label>
+        <select id="sel-char" class="select-input"></select>
+        <div id="info-char" class="meta-caption">-</div>
+      </div>
+
+      <div class="panel-section">
+        <span class="panel-label">카메라 시스템 (단축키 C)</span>
+        <div class="btn-grid">
+          <button type="button" class="btn active" data-cam="chase">3인칭 추적</button>
+          <button type="button" class="btn" data-cam="orbit">자유 오빗</button>
+          <button type="button" class="btn" data-cam="driver">1인칭 운전석</button>
+          <button type="button" class="btn" data-cam="tour">트랙 투어</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <span class="panel-label">주행 및 애니메이션 미리보기</span>
+        <div class="btn-grid btn-grid-3" style="margin-bottom:6px;">
+          <button type="button" class="btn active" data-drive="auto">자동 주행</button>
+          <button type="button" class="btn" data-drive="manual">수동 테스트</button>
+          <button type="button" class="btn" data-drive="idle">정지 점검</button>
+        </div>
+        <div class="btn-grid">
+          <button type="button" id="btn-boost-toggle" class="btn btn-boost">부스터 변형/화염</button>
+          <button type="button" id="btn-reset-pos" class="btn">출발선 복귀 (R)</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <span class="panel-label">캐릭터 표정 (f00 ~ f03)</span>
+        <div class="btn-grid btn-grid-5">
+          <button type="button" class="btn active" data-face="auto">자동</button>
+          <button type="button" class="btn" data-face="f00">기본</button>
+          <button type="button" class="btn" data-face="f01">부스트</button>
+          <button type="button" class="btn" data-face="f02">드리프트</button>
+          <button type="button" class="btn" data-face="f03">충돌</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <span class="panel-label">그래픽 최적화 및 디버그</span>
+        <select id="sel-quality" class="select-input">
+          <option value="high" selected>품질: 높음 (DPR 2x · 2048 그림자)</option>
+          <option value="medium">품질: 보통 (DPR 1.5x · 1024 그림자)</option>
+          <option value="low">품질: 낮음 (DPR 1x · 그림자 끔)</option>
+        </select>
+        <label class="toggle-row"><span>실시간 그림자 (Directional Shadow)</span><input type="checkbox" id="chk-shadows" checked /></label>
+        <label class="toggle-row"><span>충돌 메시 보기 (col_road / col_fence)</span><input type="checkbox" id="chk-collision" /></label>
+        <label class="toggle-row"><span>와이어프레임 점검</span><input type="checkbox" id="chk-wireframe" /></label>
+      </div>
+    </aside>
+
+    <!-- Bottom HUD -->
+    <footer class="hud-bottom">
+      <div class="key-hints">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 방향키: 수동 주행</span>
+        <span><kbd>Space</kbd>: 부스터 변형</span>
+        <span><kbd>Shift</kbd>: 드리프트 포즈</span>
+        <span><kbd>C</kbd>: 카메라 전환</span>
+        <span><kbd>R</kbd>: 출발선</span>
+      </div>
+      <div class="speed-cluster">
+        <div id="hud-speed" class="speed-value">000</div>
+        <div class="speed-unit">KM/H (STAGE 2 PREVIEW)</div>
+        <div id="hud-boost-badge" class="boost-pill">BOOSTER FX</div>
+      </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-card">
+        <h3>3D 에셋 온디맨드 로딩</h3>
+        <p id="loading-text">초기화 중...</p>
+        <div class="loading-bar"><div id="loading-bar-fill" class="loading-bar-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
